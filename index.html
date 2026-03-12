@@ -1,0 +1,143 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="1894.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'Apple Color Emoji'}
+    span.s2 {font: 12.0px 'Lucida Grande'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Desafío Matemático - 1º ESO&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root { --primary: #4a90e2; --secondary: #6c5ce7; --bg: #f0f4f8; --text: #2d3748; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); color: var(--text); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container { max-width: 650px; width: 100%; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.theory-box { text-align: left; border: 2px solid var(--primary); padding: 20px; border-radius: 12px; margin-bottom: 20px; background: #fff; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.equation-box { font-size: 2.5rem; margin: 20px 0; padding: 20px; background: #f8fafc; border: 2px dashed #cbd5e0; border-radius: 15px; color: var(--secondary); font-weight: bold; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.timer { font-family: monospace; font-size: 1.1rem; color: #718096; margin-bottom: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input[type="number"] { font-size: 1.5rem; padding: 10px; width: 100px; border: 2px solid #cbd5e0; border-radius: 8px; margin-bottom: 15px; text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button { background-color: var(--primary); color: white; border: none; padding: 15px 30px; font-size: 1.1rem; border-radius: 10px; cursor: pointer; transition: all 0.2s; width: 100%; margin-top: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.feedback { margin-top: 20px; padding: 15px; border-radius: 10px; font-weight: 500; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.step-by-step { text-align: left; background: #fffaf0; padding: 15px; border-left: 5px solid #ed8936; margin-top: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.hidden { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stats-bar { display: flex; justify-content: space-between; margin-bottom: 20px; color: var(--primary); font-weight: bold; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.report-area { margin-top: 20px; padding: 15px; background: #e2e8f0; border-radius: 10px; font-family: monospace; font-size: 0.9rem; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container" id="intro-screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;<span class="s1">🚀</span> Misión: Despejar la X&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="theory-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Recuerda los pasos mágicos:&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Si un número &lt;b&gt;suma&lt;/b&gt;, pasa al otro lado &lt;b&gt;restando&lt;/b&gt;.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Si un número &lt;b&gt;resta&lt;/b&gt;, pasa al otro lado &lt;b&gt;sumando&lt;/b&gt;.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Si un número &lt;b&gt;multiplica&lt;/b&gt; a la x, pasa &lt;b&gt;dividiendo&lt;/b&gt;.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p align="center"&gt;&lt;i&gt;Ejemplo: 3x - 5 = 10 <span class="s2">→</span> 3x = 15 <span class="s2">→</span> x = 5&lt;/i&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="startGame()"&gt;¡Empezar el Desafío!&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container hidden" id="game-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="timer"&gt;<span class="s1">⏱️</span> &lt;span id="time-display"&gt;00:00&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stats-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;Ecuación &lt;span id="current-idx"&gt;1&lt;/span&gt;/10&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;Aciertos: &lt;span id="score"&gt;0&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="equation-box" id="equation-display"&gt;...&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="input-area"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="number" id="user-answer" placeholder="?"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="checkAnswer()"&gt;Comprobar&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="feedback" class="feedback hidden"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="step-by-step" class="step-by-step hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="step-text"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="nextQuestion()"&gt;Siguiente <span class="s2">→</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container hidden" id="result-screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;<span class="s1">🏆</span> ¡Reto Completado!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="font-size: 1.4rem;"&gt;Puntuación: &lt;b id="final-score"&gt;0&lt;/b&gt;/10&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Tiempo: &lt;b id="final-time"&gt;0&lt;/b&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="report-text" class="report-area"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;&lt;i&gt;Copia el código de arriba o haz una captura para enviársela a tu profe.&lt;/i&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="location.reload()" style="background: #718096;"&gt;Volver a intentar&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let score = 0, step = 0, eq = {}, start, interval;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function startGame() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('intro-screen').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('game-container').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>start = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>interval = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let diff = Math.floor((new Date() - start) / 1000);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('time-display').innerText = `${Math.floor(diff/60).toString().padStart(2,'0')}:${(diff%60).toString().padStart(2,'0')}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, 1000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>loadQuestion();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadQuestion() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const x = Math.floor(Math.random() * 21) - 10;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const a = Math.floor(Math.random() * 5) + 2;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const b = Math.floor(Math.random() * 21) - 10;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const c = a * x + b;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>eq = { a, b, c, x, text: `${a}x ${b &gt;= 0 ? '+ ' + b : '- ' + Math.abs(b)} = ${c}` };</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('equation-display').innerText = eq.text;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('feedback').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('step-by-step').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('input-area').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('user-answer').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('user-answer').focus();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function checkAnswer() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ans = parseInt(document.getElementById('user-answer').value);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (isNaN(ans)) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('input-area').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const f = document.getElementById('feedback');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>f.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (ans === eq.x) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>score++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>f.innerHTML = "<span class="s1">🌟</span> ¡Correcto!"; f.style.backgroundColor = "#c6f6d5";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>f.innerHTML = `<span class="s1">❌</span> Casi... la respuesta era ${eq.x}`; f.style.backgroundColor = "#fed7d7";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('step-text').innerHTML = `&lt;b&gt;Paso a paso:&lt;/b&gt;&lt;br&gt;1. ${eq.b &gt;= 0 ? 'Restamos' : 'Sumamos'} ${Math.abs(eq.b)}: ${eq.a}x = ${eq.c - eq.b}&lt;br&gt;2. Dividimos por ${eq.a}: &lt;b&gt;x = ${eq.x}&lt;/b&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('step-by-step').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('score').innerText = score;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function nextQuestion() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (++step &lt; 10) { document.getElementById('current-idx').innerText = step + 1; loadQuestion(); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>else {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearInterval(interval);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('game-container').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('result-screen').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('final-score').innerText = score;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('final-time').innerText = document.getElementById('time-display').innerText;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('report-text').innerText = `REPORTE_MATES_1ESO: [Aciertos:${score}/10] [Tiempo:${document.getElementById('time-display').innerText}] [ID:${Math.random().toString(36).substr(2, 5).toUpperCase()}]`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
